@@ -5,20 +5,22 @@ function showQueue(name, time) {
       return;
     }
     setTimeout(() => {
-      console.log(name);
       resolve(name);
     }, time);
   });
 }
-
-//chaining then-catch
 function syncShowQueue() {
   showQueue("john", 1500)
-    .then(() => {
+    .then((result) => {
+      console.log(result);
       return showQueue("Ed", 2000);
     })
-    .then(() => {
+    .then((result) => {
+      console.log(result);
       return showQueue("jane", 500);
+    })
+    .then((result) => {
+      console.log(result);
     })
     .catch((err) => {
       console.error(err);
@@ -35,5 +37,5 @@ async function asyncShowQueue() {
     console.error(err);
   }
 }
-// syncShowQueue();
-asyncShowQueue();
+syncShowQueue();
+// asyncShowQueue();

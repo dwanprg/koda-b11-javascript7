@@ -30,11 +30,11 @@ function syncShowQueue() {
 //async-await
 async function asyncShowQueue() {
   try {
-    let p1 = await showQueue("john", 1500);
+    const p1 = await showQueue("john", 1500);
     console.log(p1);
-    let p2 = await showQueue("ed", 2000);
+    const p2 = await showQueue("ed", 2000);
     console.log(p2);
-    let p3 = await showQueue("jane", 500);
+    const p3 = await showQueue("jane", 500);
     console.log(p3);
   } catch (err) {
     console.error(err);
